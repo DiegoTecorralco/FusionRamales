@@ -1,34 +1,56 @@
-# Guía Completa de Merge con Git --no-ff
+# Guía Completa de Merge con Git `--no-ff`
 
 ## Descripción
-Esta guía explica paso a paso cómo realizar un merge utilizando el comando git merge --no-ff -m "" en Git. El uso de --no-ff (no fast-forward) fuerza la creación de un commit de merge explícito, incluso cuando sería posible un fast-forward. Esta práctica es ampliamente recomendada en entornos profesionales y colaborativos porque mantiene un historial claro, facilita la reversión de cambios y preserva el contexto de las ramas de características. La guía incluye comandos prácticos, ejemplos completos, manejo de conflictos y las ventajas de adoptar esta metodología sobre el merge por defecto.
+
+Esta guía explica paso a paso cómo realizar un merge utilizando el comando `git merge --no-ff -m ""` en Git. El uso de `--no-ff` (*no fast-forward*) fuerza la creación de un commit de merge explícito, incluso cuando sería posible un *fast-forward*. Esta práctica es ampliamente recomendada en entornos profesionales y colaborativos porque mantiene un historial claro, facilita la reversión de cambios y preserva el contexto de las ramas de características.
+
+La guía incluye comandos prácticos, ejemplos completos, manejo de conflictos y las ventajas de adoptar esta metodología sobre el merge por defecto.
 
 ---
 
-## Pasos para hacer un merge con git merge --no-ff -m ""
+# Pasos para hacer un merge con `git merge --no-ff -m ""`
 
-### 1. Posicionarse en la rama destino
+## 1. Posicionarse en la rama destino
+
+```bash
 git checkout main
+```
 
-### 2. Actualizar la rama destino
+## 2. Actualizar la rama destino
+
+```bash
 git pull origin main
+```
 
-### 3. Verificar las ramas disponibles
+## 3. Verificar las ramas disponibles
+
+```bash
 git branch
+```
 
-### 4. Ejecutar el merge con --no-ff
+## 4. Ejecutar el merge con `--no-ff`
+
+```bash
 git merge --no-ff -m "Mensaje descriptivo del merge" nombre-de-la-rama
+```
 
-### 5. Verificar el resultado
+## 5. Verificar el resultado
+
+```bash
 git log --oneline --graph --all
+```
 
-### 6. Subir los cambios al repositorio remoto
+## 6. Subir los cambios al repositorio remoto
+
+```bash
 git push origin main
+```
 
 ---
 
-## Ejemplo Práctico Completo
+# Ejemplo Práctico Completo
 
+```bash
 # 1. Cambiar a la rama main
 git checkout main
 
@@ -48,13 +70,15 @@ git log --oneline --graph --all
 
 # 6. Subir los cambios
 git push origin main
+```
 
 ---
 
-## Manejo de Conflictos
+# Manejo de Conflictos
 
 Si aparecen conflictos durante el merge:
 
+```bash
 # 1. Git mostrará los archivos con conflictos
 git merge --no-ff -m "Mensaje" feature/rama
 
@@ -68,75 +92,113 @@ git commit -m "Resolver conflictos del merge"
 
 # 5. Subir los cambios
 git push origin main
+```
 
 ---
 
-## Ventajas de usar --no-ff
+# Ventajas de usar `--no-ff`
 
-### 1. Historial claro y rastreable
-- Crea un commit de merge explícito que documenta cuándo y cómo se integró una rama
-- Permite identificar fácilmente el punto exacto donde se fusionaron las ramas
+## 1. Historial claro y rastreable
 
-### 2. Fácil reversión
-- Se puede deshacer un merge completo con un solo comando
-- git revert -m 1 <commit-merge> revierte todo el merge de manera segura
+- Crea un commit de merge explícito que documenta cuándo y cómo se integró una rama.
+- Permite identificar fácilmente el punto exacto donde se fusionaron las ramas.
 
-### 3. Preserva el contexto de las ramas
-- Mantiene la historia de las ramas de características separadas
-- Facilita entender el propósito y desarrollo de cada funcionalidad
+## 2. Fácil reversión
 
-### 4. Mejor colaboración en equipo
-- Cada miembro del equipo puede ver claramente qué ramas se han fusionado
-- Ayuda a revisar el historial y entender la evolución del proyecto
+- Se puede deshacer un merge completo con un solo comando.
+- Permite usar:
 
-### 5. Auditoría y debugging
-- Facilita identificar qué cambios vinieron de qué rama
-- Útil para hacer seguimiento de bugs y features
+```bash
+git revert -m 1 <commit-merge>
+```
 
-### 6. Estándar en proyectos profesionales
-- Es la práctica recomendada en equipos de desarrollo
-- Mantiene un historial limpio y profesional
+para revertir todo el merge de manera segura.
+
+## 3. Preserva el contexto de las ramas
+
+- Mantiene la historia de las ramas de características separadas.
+- Facilita entender el propósito y desarrollo de cada funcionalidad.
+
+## 4. Mejor colaboración en equipo
+
+- Cada miembro del equipo puede ver claramente qué ramas se han fusionado.
+- Ayuda a revisar el historial y entender la evolución del proyecto.
+
+## 5. Auditoría y debugging
+
+- Facilita identificar qué cambios vinieron de qué rama.
+- Útil para hacer seguimiento de bugs y *features*.
+
+## 6. Estándar en proyectos profesionales
+
+- Es la práctica recomendada en equipos de desarrollo.
+- Mantiene un historial limpio y profesional.
 
 ---
 
-## ¿Por qué usar --no-ff en lugar de fast-forward?
+# ¿Por qué usar `--no-ff` en lugar de *fast-forward*?
 
-- Fast-forward (por defecto): Mueve la rama destino directamente al commit de la rama origen, perdiendo el contexto de que hubo una rama separada.
+- **Fast-forward (por defecto):** mueve la rama destino directamente al commit de la rama origen, perdiendo el contexto de que hubo una rama separada.
 
-- --no-ff: Crea un commit de merge que registra explícitamente la unión de dos ramas, manteniendo toda la información histórica.
+- **`--no-ff`:** crea un commit de merge que registra explícitamente la unión de dos ramas, manteniendo toda la información histórica.
 
-Ejemplo visual de la diferencia:
+### Ejemplo visual de la diferencia
 
-Con fast-forward (historial plano):
+#### Con *fast-forward* (historial plano)
+
+```text
 A---B---C---D---E  (main)
+```
 
-Con --no-ff (historial con bifurcación):
-A---B---C---M  (main)
-         /
-        D---E  (feature)
+#### Con `--no-ff` (historial con bifurcación)
+
+```text
+A---B---C-------M  (main)
+         \      /
+          D----E   (feature)
+```
 
 ---
 
-## Comandos útiles relacionados
+# Comandos útiles relacionados
 
-# Ver qué commits se van a fusionar
+## Ver qué commits se van a fusionar
+
+```bash
 git log main..feature/rama --oneline
+```
 
-# Ver diferencias antes del merge
+## Ver diferencias antes del merge
+
+```bash
 git diff main..feature/rama
+```
 
-# Abortar un merge en conflicto
+## Abortar un merge en conflicto
+
+```bash
 git merge --abort
+```
 
-# Hacer merge con mensaje automático
+## Hacer merge con mensaje automático
+
+```bash
 git merge --no-ff feature/rama
+```
 
 ---
 
-## Resumen
+# Resumen
 
-El uso de git merge --no-ff -m "mensaje" es una práctica recomendada que:
-- Mejora la claridad del historial
-- Facilita el trabajo en equipo
-- Permite reversiones seguras
-- Mantiene un registro completo del desarrollo del proyecto
+El uso de:
+
+```bash
+git merge --no-ff -m "mensaje"
+```
+
+es una práctica recomendada porque:
+
+- Mejora la claridad del historial.
+- Facilita el trabajo en equipo.
+- Permite reversiones seguras.
+- Mantiene un registro completo del desarrollo del proyecto.
