@@ -11,7 +11,7 @@ El uso de **`--no-ff`** (*no fast-forward*) **fuerza la creación de un commit d
 - Conserva el **contexto de las ramas de desarrollo**.
 - Hace más sencillo el mantenimiento y la auditoría del proyecto.
 
-En esta guía encontrarás el procedimiento completo, ejemplos prácticos, manejo de conflictos y las ventajas de utilizar esta metodología.
+En esta guía encontrarás el procedimiento completo, ejemplos prácticos, manejo de conflictos, verificación del merge con **Git Graph**, eliminación de ramas y las ventajas de utilizar esta metodología.
 
 # **Pasos para realizar un Merge con `git merge --no-ff`**
 
@@ -57,7 +57,7 @@ git merge --no-ff -m "Mensaje descriptivo del merge" nombre-de-la-rama
 git merge --no-ff -m "Merge feature/login: Agregar autenticación de usuarios" feature/login
 ```
 
-## **5. Verificar el historial**
+## **5. Verificar el historial desde la terminal**
 
 ```bash
 git log --oneline --graph --all
@@ -70,6 +70,83 @@ Este comando permite visualizar el historial de commits y comprobar que se creó
 ```bash
 git push origin main
 ```
+
+## **7. Verificar el Merge en Git Graph (Recomendado)**
+
+Antes de eliminar la rama, verifica que el **merge** se haya realizado correctamente utilizando la extensión **Git Graph** de Visual Studio Code.
+
+### **Abrir Git Graph**
+
+Abre la paleta de comandos:
+
+```text
+Ctrl + Shift + P
+```
+
+Escribe:
+
+```text
+Git Graph: View Git Graph
+```
+
+### **Verificar que:**
+
+- El **commit de merge** aparece en el historial.
+- La rama fue integrada correctamente en **`main`**.
+- El historial conserva la bifurcación característica del uso de **`--no-ff`**.
+- No existen conflictos pendientes.
+
+El historial debería verse similar a:
+
+```text
+A───B───C────────M  (main)
+         \       /
+          D────E    (feature/login)
+```
+
+> **Recomendación:** Confirmar visualmente el merge en **Git Graph** antes de eliminar la rama ayuda a evitar errores y garantiza que la integración fue exitosa.
+
+## **8. Eliminar la rama una vez verificado el Merge**
+
+Después de comprobar en **Git Graph** que el merge fue exitoso y que la rama ya no será utilizada, es recomendable eliminarla para mantener el repositorio organizado.
+
+### **Eliminar la rama local**
+
+```bash
+git branch -d nombre-de-la-rama
+```
+
+**Ejemplo:**
+
+```bash
+git branch -d feature/login
+```
+
+> Si Git indica que la rama no ha sido fusionada y deseas eliminarla de todos modos, utiliza:
+
+```bash
+git branch -D nombre-de-la-rama
+```
+
+### **Eliminar la rama remota**
+
+```bash
+git push origin --delete nombre-de-la-rama
+```
+
+**Ejemplo:**
+
+```bash
+git push origin --delete feature/login
+```
+
+### **Actualizar las referencias remotas**
+
+```bash
+git fetch --prune
+```
+
+Este comando elimina las referencias locales de ramas remotas que ya no existen en el repositorio.
 
 # **Ejemplo Práctico Completo**
 
@@ -93,6 +170,17 @@ git log --oneline --graph --all
 
 # Subir los cambios
 git push origin main
+
+# Verificar visualmente el historial en Git Graph
+
+# Eliminar la rama local
+git branch -d feature/nueva-funcionalidad
+
+# Eliminar la rama remota
+git push origin --delete feature/nueva-funcionalidad
+
+# Limpiar referencias remotas
+git fetch --prune
 ```
 
 # **Manejo de Conflictos**
@@ -168,7 +256,11 @@ Al conservar el historial es mucho más sencillo:
 - Identificar commits responsables.
 - Rastrear el origen de una funcionalidad.
 
-## **6. Estándar Profesional**
+## **6. Mantiene el repositorio organizado**
+
+Eliminar las ramas una vez fusionadas evita acumular ramas obsoletas y facilita la administración del proyecto tanto de forma local como remota.
+
+## **7. Estándar Profesional**
 
 La mayoría de equipos de desarrollo y proyectos empresariales utilizan esta estrategia para mantener un historial limpio y comprensible.
 
@@ -222,6 +314,24 @@ git merge --abort
 git merge --no-ff feature/rama
 ```
 
+## **Eliminar una rama local**
+
+```bash
+git branch -d nombre-de-la-rama
+```
+
+## **Eliminar una rama remota**
+
+```bash
+git push origin --delete nombre-de-la-rama
+```
+
+## **Actualizar referencias remotas**
+
+```bash
+git fetch --prune
+```
+
 # **Resumen**
 
 Utilizar:
@@ -237,6 +347,8 @@ ofrece múltiples beneficios:
 - **Facilita revertir cambios.**
 - **Conserva el contexto de las ramas.**
 - **Mejora el trabajo colaborativo.**
+- **Permite verificar visualmente la integración mediante Git Graph.**
+- **Mantiene el repositorio organizado eliminando ramas que ya no se utilizan.**
 - **Es una práctica recomendada en proyectos profesionales.**
 
-> **Recomendación:** Siempre que trabajes con ramas de características (*feature branches*) en proyectos colaborativos, utiliza **`git merge --no-ff`** para mantener un historial claro, completo y fácil de mantener.
+> **Recomendación:** Siempre que trabajes con ramas de características (*feature branches*) en proyectos colaborativos, realiza el merge utilizando **`git merge --no-ff`**, verifica el resultado en **Git Graph** y, una vez confirmada la integración, elimina la rama tanto del repositorio local como del remoto para mantener un historial claro y un proyecto organizado.
